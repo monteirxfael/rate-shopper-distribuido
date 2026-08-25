@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rate_shopper_broker
+    ports:
+      - "5672:5672"   # Porta AMQP para comunicação distribuída
+      - "15672:15672" # Painel Web (user: guest / pass: guest)
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  postgres:
+    image: postgres:15
+    container_name: rate_shopper_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: rate_shopper
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secretpassword
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  rabbitmq_data:
+  pgdata:

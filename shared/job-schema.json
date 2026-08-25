@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScrapeJobTask",
+  "type": "object",
+  "properties": {
+    "job_id": { "type": "string" },
+    "hotel_id": { "type": "string" },
+    "hotel_name": { "type": "string" },
+    "checkin_date": { "type": "string", "format": "date" },
+    "checkout_date": { "type": "string", "format": "date" },
+    "ota_source": { "type": "string", "enum": ["booking", "expedia", "airbnb"] },
+    "target_url": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["job_id", "hotel_id", "checkin_date", "checkout_date", "ota_source"]
+}
